@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anith Basil Babu – Electronics & Communication Engineer</title>
+<meta name="description" content="Portfolio of Anith Basil Babu, final-year B.Tech ECE student at Amrita School of Engineering, Coimbatore. Embedded systems, FPGA, analog and digital circuits, and lightweight AI for autonomous vehicles.">
+<meta name="claude:search" content="A dark personal portfolio website for an electronics and communication engineering student. It has a floating pill navigation bar, a hero with his photo, headline stats, project cards with photos and image galleries, a research paper, internships, an about section with education, skills and contact links, and a resume download. Also known as a resume site, personal homepage or developer portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, plain, warm — an engineer who builds things that work.
+   IDEA: a dark bench lit by copper traces: every project is shown as real hardware, with photos as proof.
+   COLOUR and TYPE: near-black, warm off-white ink, PCB-copper accent; Space Grotesk headlines, Inter body, JetBrains Mono labels.
+   LAYOUT: floating pill nav, big hero with photo, stat row, featured project, project grid, research, experience, about, skills, contact. */
+:root{
+  --bg:#0b0b0d;--panel:#141417;--panel2:#1b1b1f;--line:#2a2a30;
+  --ink:#f3f1ec;--mute:#a3a1a8;--dim:#7d7b83;
+  --cu:#f0a646;--cu2:#ffc477;--cu-ink:#1a1206;
+  --r:22px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+:focus-visible{outline:3px solid var(--cu);outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* background trace texture */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+   radial-gradient(900px 520px at 85% -10%,rgba(240,166,70,.12),transparent 60%),
+   radial-gradient(700px 500px at -10% 40%,rgba(240,166,70,.05),transparent 60%),
+   linear-gradient(var(--bg),var(--bg));}
+
+/* nav */
+.nav{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:50;display:flex;gap:4px;align-items:center;
+  padding:6px;border-radius:999px;background:rgba(20,20,23,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--line);box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.nav a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--mute);font:600 15px "Space Grotesk",sans-serif;
+  padding:10px 16px;border-radius:999px;white-space:nowrap;transition:color .2s,background .2s}
+.nav a:hover{color:var(--ink)}
+.nav a.on{color:var(--ink);background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line)}
+.nav a.cv{background:var(--ink);color:#111}
+.nav a.cv:hover{background:#fff}
+.nav svg{width:18px;height:18px;flex:none}
+.nav .lb{display:inline}
+@media (max-width:720px){
+  .nav{top:auto;bottom:14px;width:calc(100% - 20px);max-width:460px;justify-content:space-between}
+  .nav a{flex-direction:column;gap:3px;font-size:11.5px;padding:8px 10px;flex:1;justify-content:center}
+  .nav a.home .nm{display:none}
+  .nav a.cv{flex-direction:column-reverse}
+  html{scroll-padding-top:24px}
+  body{padding-bottom:84px}
+}
+@media (min-width:721px){.nav a.home .ic{display:none}.nav a:not(.home):not(.cv) svg{display:none}}
+
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:center;padding:130px 0 70px}
+.hi{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 16px;font-size:13.5px;color:var(--mute)}
+.hi i{width:8px;height:8px;border-radius:50%;background:#43d17a;box-shadow:0 0 0 0 rgba(67,209,122,.6);animation:ping 2.4s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(67,209,122,0)}100%{box-shadow:0 0 0 0 rgba(67,209,122,0)}}
+.hero h1{font-size:clamp(44px,5.8vw,86px);font-weight:700;margin:26px 0 24px}
+.hero h1 span{display:block;color:#6f6d74}
+.hero h1 em{font-style:normal;color:var(--cu)}
+.sub{font-size:clamp(18px,1.6vw,22px);color:#cfccd3;max-width:36ch;line-height:1.5}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font:600 17px "Space Grotesk",sans-serif;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px}
+.btn.p{background:var(--cu);color:var(--cu-ink)}
+.btn.p:hover{background:var(--cu2)}
+.btn.s{background:var(--panel2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.soc{display:flex;gap:10px;margin-top:30px}
+.soc a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:#d8d6dc;transition:border-color .2s,color .2s}
+.soc a:hover{border-color:var(--cu);color:var(--cu)}
+.soc svg{width:20px;height:20px}
+.photo{position:relative;justify-self:end;width:min(100%,430px)}
+.photo .frame{border-radius:32px;overflow:hidden;aspect-ratio:4/5;background:#ddd;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06)}
+.photo .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.photo::before{content:"";position:absolute;inset:-18px -18px auto auto;width:62%;height:62%;border-top:2px solid var(--cu);border-right:2px solid var(--cu);border-radius:0 40px 0 0;opacity:.55}
+.photo::after{content:"";position:absolute;inset:auto auto -18px -18px;width:40%;height:40%;border-bottom:2px solid var(--cu);border-left:2px solid var(--cu);border-radius:0 0 0 40px;opacity:.35}
+.badge{position:absolute;left:-22px;bottom:34px;display:flex;align-items:center;gap:10px;background:rgba(20,20,23,.92);border:1px solid var(--line);border-radius:16px;padding:12px 16px;backdrop-filter:blur(8px);box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.badge b{font:600 15px "Space Grotesk",sans-serif;display:block}
+.badge small{color:var(--mute);font-size:12.5px}
+.badge .dot{width:34px;height:34px;border-radius:10px;background:rgba(240,166,70,.14);display:grid;place-items:center;color:var(--cu)}
+.badge svg{width:18px;height:18px}
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);min-height:auto;padding:110px 0 56px}
+  .photo{justify-self:start;width:min(70%,290px);order:-1}
+  .badge{left:auto;right:-14px}
+}
+@media (max-width:720px){.hero{padding-top:44px}}
+
+/* stats */
+.stats{border-block:1px solid var(--line);padding:clamp(40px,6vw,76px) 0}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.st{text-align:center}
+.st b{display:block;font:700 clamp(40px,5vw,64px)/1 "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.st b sup{font-size:.45em;color:var(--cu);vertical-align:.9em;margin-left:2px}
+.st span{display:block;margin:12px auto 0;color:var(--mute);max-width:22ch;font-size:15.5px;line-height:1.45}
+@media (max-width:760px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}}
+
+/* sections */
+section.band{padding:clamp(70px,9vw,120px) 0 0}
+.kick{font-size:13.5px;color:var(--mute);text-transform:uppercase}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 30px;margin-bottom:clamp(30px,4vw,52px)}
+.head h2{font-size:clamp(44px,6vw,76px);font-weight:700;margin-top:12px}
+.head p{color:var(--mute);max-width:44ch}
+
+/* project cards */
+.card{background:var(--panel);border-radius:var(--r);overflow:hidden;border:1px solid #1f1f24;display:flex;flex-direction:column}
+.cover{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000;cursor:zoom-in;border:0;padding:0;display:block;width:100%}
+.cover img,.cover video{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .cover img{transform:scale(1.03)}
+.thumbs{display:flex;gap:8px;padding:12px 28px 0}
+.thumbs button{width:58px;height:42px;border-radius:9px;overflow:hidden;border:1px solid var(--line);padding:0;background:#000;cursor:pointer;opacity:.6;transition:opacity .2s,border-color .2s}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button[aria-pressed=true],.thumbs button:hover{opacity:1;border-color:var(--cu)}
+.body{padding:24px 28px 30px;display:flex;flex-direction:column;gap:14px;flex:1}
+.meta{display:flex;justify-content:space-between;gap:12px;color:var(--dim);font-size:13px}
+.card h3{font-size:clamp(23px,2.2vw,30px);font-weight:600}
+.card .lede{color:#c9c6cd;font-size:16.5px}
+.card ul{margin:4px 0 0;padding:14px 0 0;border-top:1px solid var(--line);list-style:none;display:grid;gap:10px}
+.card li{position:relative;padding-left:20px;color:#bdbac2;font-size:15.5px}
+.card li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--cu)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.chip{font:400 13px "JetBrains Mono",monospace;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:#cfccd3;background:#18181c}
+.feat{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);margin-bottom:22px}
+.feat .cover{aspect-ratio:auto;height:100%;min-height:420px}
+.feat .left{display:flex;flex-direction:column;background:#000}
+.feat .left .cover{flex:1}
+.feat .left .thumbs{padding:12px 16px 16px;background:var(--panel)}
+.feat .body{padding:34px 36px 36px}
+.feat h3{font-size:clamp(28px,3vw,40px)}
+.flag{display:inline-flex;align-self:flex-start;gap:8px;align-items:center;background:rgba(240,166,70,.12);color:var(--cu2);border:1px solid rgba(240,166,70,.35);border-radius:999px;padding:5px 12px;font-size:12.5px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:4px}
+.nums div{background:#0f0f12;border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px}
+.nums b{display:block;font:700 24px "Space Grotesk",sans-serif}
+.nums span{color:var(--mute);font-size:13px;line-height:1.35;display:block;margin-top:4px}
+.src{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;border-radius:999px;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;font:600 16px "Space Grotesk",sans-serif;margin-top:8px;transition:background .2s}
+.src:hover{background:#26262c}
+.src svg{width:18px;height:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media (max-width:960px){.feat{grid-template-columns:minmax(0,1fr)}.feat .cover{min-height:0;aspect-ratio:4/3}}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.body,.feat .body{padding:22px 20px 26px}.thumbs{padding:12px 20px 0}.nums{gap:8px}.nums div{padding:12px 10px 10px}.nums b{font-size:19px}.nums span{font-size:12px}}
+.sdn{width:100%;height:100%;background:radial-gradient(circle at 50% 40%,#1d1a14,#0b0b0d)}
+
+/* research */
+.paper{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;background:linear-gradient(135deg,#1a1610,#121214 55%);border:1px solid #3a2c18;border-radius:var(--r);padding:clamp(26px,4vw,46px)}
+.paper .seal{width:clamp(72px,9vw,110px);aspect-ratio:1;border-radius:24px;background:rgba(240,166,70,.12);border:1px solid rgba(240,166,70,.4);display:grid;place-items:center;color:var(--cu)}
+.paper .seal svg{width:46%;height:46%}
+.paper h3{font-size:clamp(22px,2.6vw,32px);font-weight:600;margin:14px 0 14px}
+.paper p{color:#c9c6cd}
+.paper .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-width:640px){.paper{grid-template-columns:minmax(0,1fr)}}
+.wins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px}
+.win{background:var(--panel);border:1px solid #1f1f24;border-radius:var(--r);padding:26px 28px;display:flex;gap:18px;align-items:flex-start}
+.win .ico{flex:none;width:46px;height:46px;border-radius:14px;background:var(--panel2);display:grid;place-items:center;color:var(--cu)}
+.win svg{width:22px;height:22px}
+.win h3{font-size:21px;font-weight:600;margin-bottom:6px}
+.win p{color:var(--mute);font-size:15.5px}
+@media (max-width:760px){.wins{grid-template-columns:minmax(0,1fr)}}
+
+/* experience */
+.tl{display:grid;gap:22px}
+.job{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;background:var(--panel);border:1px solid #1f1f24;border-radius:var(--r);padding:30px 32px}
+.job .when{color:var(--dim);font-size:13.5px}
+.job .where{color:var(--mute);margin-top:6px;font-size:15px}
+.job h3{font-size:clamp(24px,2.4vw,30px);font-weight:600}
+.job .co{color:var(--cu2);font:600 17px "Space Grotesk",sans-serif;margin-top:6px}
+.job ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.job li{position:relative;padding-left:20px;color:#bdbac2}
+.job li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--cu)}
+.job .cert{display:inline-flex;align-items:center;gap:8px;margin-top:16px;color:var(--mute);font-size:14px}
+.job .cert svg{width:16px;height:16px;color:var(--cu)}
+@media (max-width:760px){.job{grid-template-columns:minmax(0,1fr);gap:10px;padding:24px 22px}}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
+.about .pic{border-radius:28px;overflow:hidden;aspect-ratio:4/5;position:sticky;top:110px}
+.about .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.about .txt p{font-size:clamp(18px,1.7vw,21px);line-height:1.6;color:#d6d3da;margin-bottom:20px;max-width:58ch}
+.about .txt p strong{color:var(--ink);font-weight:600}
+.edu{margin-top:34px;display:grid;gap:0;border-top:1px solid var(--line)}
+.edu div{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.edu .y{color:var(--dim);font-size:13px}
+.edu b{font:600 17px "Space Grotesk",sans-serif;display:block}
+.edu small{color:var(--mute);font-size:14.5px}
+.edu .g{font:500 15px "JetBrains Mono",monospace;color:var(--cu2)}
+@media (max-width:820px){.about{grid-template-columns:minmax(0,1fr)}.about .pic{position:static;max-width:420px;aspect-ratio:1}}
+@media (max-width:560px){.edu div{grid-template-columns:minmax(0,1fr) auto}.edu .y{grid-column:1/-1}}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.sk{background:var(--panel);border:1px solid #1f1f24;border-radius:var(--r);padding:26px 26px 28px}
+.sk h3{font-size:20px;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.sk h3 svg{width:22px;height:22px;color:var(--cu)}
+.sk .chips{margin:0;padding:0}
+@media (max-width:960px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.skills{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+.contact{padding:clamp(90px,12vw,160px) 0 clamp(60px,8vw,90px)}
+.contact .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:center}
+.contact h2{font-size:clamp(46px,6.4vw,92px);font-weight:700;margin:16px 0 22px}
+.contact h2 span{color:var(--cu)}
+.contact p{font-size:clamp(18px,1.8vw,22px);color:#cfccd3;max-width:40ch}
+.chipboard{justify-self:center;width:min(100%,320px)}
+.chipboard svg{width:100%;height:auto;display:block}
+.trace{stroke:var(--cu);stroke-width:2;fill:none;stroke-dasharray:6 160;animation:run 3.6s linear infinite;opacity:.95}
+.trace.b{animation-delay:-1.2s}.trace.c{animation-delay:-2.4s}
+@keyframes run{to{stroke-dashoffset:-166}}
+@media (max-width:820px){.contact .in{grid-template-columns:minmax(0,1fr)}.chipboard{justify-self:start;width:220px}}
+footer{border-top:1px solid var(--line);padding:30px 0 40px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px}
+footer .soc{margin:0}
+footer small{color:var(--dim);font-size:13.5px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+
+/* lightbox */
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(96vw,1400px);max-height:92vh;color:var(--ink)}
+dialog.lb::backdrop{background:rgba(0,0,0,.86);backdrop-filter:blur(4px)}
+dialog.lb img{max-width:min(96vw,1400px);max-height:82vh;border-radius:14px;margin:0 auto;object-fit:contain}
+dialog.lb p{text-align:center;color:var(--mute);margin-top:12px;font-size:15px}
+dialog.lb .x{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:22px;cursor:pointer}
+</style>
+</head>
+<body class="no-js">
+<script>document.body.classList.remove('no-js')</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></g></symbol>
+ <symbol id="i-chip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></g></symbol>
+ <symbol id="i-brief" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></g></symbol>
+ <symbol id="i-dl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M4 19h16"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+ <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.82 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+ <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></g></symbol>
+ <symbol id="i-paper" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></g></symbol>
+ <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></g></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></g></symbol>
+ <symbol id="i-cpu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></g></symbol>
+ <symbol id="i-wave" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 12h4l2-6 4 12 3-9 2 3h5"/></symbol>
+ <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+ <symbol id="i-tool" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8 6.2 21l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.6-.6-.6-2.6z"/></symbol>
+ <symbol id="i-net" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 17M12 11.5l5.5 5.5"/></g></symbol>
+ <symbol id="i-brain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h0a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h0a3 3 0 0 1-3-3"/></g></symbol>
+</svg>
+
+<nav class="nav" aria-label="Sections">
+ <a href="#top" class="home on"><svg class="ic"><use href="#i-home"/></svg><span class="nm">Anith</span><span class="ic lb" style="display:none">Home</span></a>
+ <a href="#projects"><svg><use href="#i-chip"/></svg><span class="lb">Projects</span></a>
+ <a href="#experience"><svg><use href="#i-brief"/></svg><span class="lb">Experience</span></a>
+ <a href="#about"><svg><use href="#i-user"/></svg><span class="lb">About</span></a>
+ <a href="Anith_Basil_Babu_Resume.pdf" download class="cv"><span class="lb">Resume</span><svg style="display:block"><use href="#i-dl"/></svg></a>
+</nav>
+
+<main id="top">
+<div class="wrap">
+ <header class="hero">
+  <div>
+   <span class="hi mono"><i></i>Hi, I'm Anith Basil Babu</span>
+   <h1>Turning ideas<span>into working <em>systems.</em></span></h1>
+   <p class="sub">Final-year Electronics and Communication Engineering student at Amrita School of Engineering. I build across circuits, FPGAs, embedded hardware and lightweight AI.</p>
+   <div class="btns">
+    <a class="btn p" href="#projects">See my work<svg><use href="#i-arrow"/></svg></a>
+    <a class="btn s" href="Anith_Basil_Babu_Resume.pdf" download>Resume<svg><use href="#i-dl"/></svg></a>
+   </div>
+   <div class="soc">
+    <a href="https://github.com/anithbasilbabu" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-gh"/></svg></a>
+    <a href="https://www.linkedin.com/in/anith-basil-babu/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a>
+    <a href="mailto:anithbasil1@gmail.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a>
+   </div>
+  </div>
+  <div class="photo">
+   <div class="frame"><img src="img/me.jpg" alt="Portrait of Anith Basil Babu" width="535" height="693"></div>
+   <div class="badge"><span class="dot"><svg><use href="#i-check"/></svg></span><span><b>Open to 2027 roles</b><small>Core electronics · IT</small></span></div>
+  </div>
+ </header>
+</div>
+
+<div class="stats">
+ <div class="wrap">
+  <div class="st rv"><b>95.8<sup>%</sup></b><span>lane-detection accuracy on the TuSimple dataset</span></div>
+  <div class="st rv"><b>1.12<sup>M</sup></b><span>parameters in my lane model, against about 8.5M for a standard U-Net</span></div>
+  <div class="st rv"><b>1</b><span>first-author paper accepted at MCT4SD 2026, Manila</span></div>
+  <div class="st rv"><b>4</b><span>projects built and tested on real hardware</span></div>
+ </div>
+</div>
+
+<div class="wrap">
+<section class="band" id="projects" aria-labelledby="h-proj">
+ <div class="head">
+  <div><span class="kick mono">Selected work</span><h2 id="h-proj">Key work.</h2></div>
+  <p>From analog circuits and discrete logic to FPGA design and an AI-driven robot car. Click any picture to enlarge it.</p>
+ </div>
+
+ <article class="card feat rv" data-gal>
+  <div class="left">
+   <button class="cover" type="button" aria-label="Enlarge image"><img src="img/lane-car.jpg" alt="Top view of the prototype robot car with Arduino, L298N driver and battery pack" data-cap="The prototype car: Arduino Uno, L298N motor driver and Li-ion pack"></button>
+   <div class="thumbs" role="group" aria-label="Project images">
+    <button type="button" aria-pressed="true" data-src="img/lane-car.jpg" data-cap="The prototype car: Arduino Uno, L298N motor driver and Li-ion pack" aria-label="Prototype car"><img src="img/lane-car.jpg" alt=""></button>
+    <button type="button" aria-pressed="false" data-src="img/lane-detect.jpg" data-cap="Predicted lanes (green) on multi-lane highway scenes, with the steering decision for each frame" aria-label="Lane detection results"><img src="img/lane-detect.jpg" alt=""></button>
+    <button type="button" aria-pressed="false" data-src="img/lane-obstacle.jpg" data-cap="Obstacle model on KITTI scenes: pedestrians and cyclists detected" aria-label="Obstacle detection"><img src="img/lane-obstacle.jpg" alt=""></button>
+    <button type="button" aria-pressed="false" data-src="img/lane-roc.jpg" data-cap="ROC curve of the lane segmenter: AUC 0.989" aria-label="ROC curve"><img src="img/lane-roc.jpg" alt=""></button>
+    <button type="button" aria-pressed="false" data-src="img/lane-ultrasonic.jpg" data-cap="HC-SR04 ultrasonic sensor for the hardware emergency stop" aria-label="Ultrasonic sensor"><img src="img/lane-ultrasonic.jpg" alt=""></button>
+   </div>
+  </div>
+  <div class="body">
+   <span class="flag mono">★ Final-year project · ongoing</span>
+   <div class="meta mono"><span>Edge AI · Embedded · Robotics</span><span>Aug 2026 – now</span></div>
+   <h3>LaneVerse: Real-Time Lane Perception and Collision Avoidance</h3>
+   <p class="lede">A small autonomous car that sees the road with a camera, decides where to steer, and stops on its own before it hits anything.</p>
+   <div class="nums">
+    <div><b>95.8%</b><span>lane accuracy (TuSimple)</span></div>
+    <div><b>4.3 MB</b><span>lane model, 1.12M parameters</span></div>
+    <div><b>35/35</b><span>obstacle stops in bench tests</span></div>
+   </div>
+   <ul>
+    <li>Designed a lightweight CNN-BiLSTM lane model with an attention-gated decoder; it reaches an AUC of 0.989 while staying small enough for edge hardware.</li>
+    <li>Runs lane, steering and obstacle models on a Raspberry Pi 5 with a Pi AI Camera; a rule-based engine sends LEFT, RIGHT, STRAIGHT, SLOW or STOP to an Arduino over serial at 9600 baud.</li>
+    <li>Rewrote the HC-SR04 firmware with debouncing and hysteresis, so the emergency stop went from blocking 5 of 37 forward commands to all 35 of 35.</li>
+   </ul>
+   <div class="chips"><span class="chip">Python</span><span class="chip">TensorFlow / TFLite</span><span class="chip">OpenCV</span><span class="chip">Raspberry Pi 5</span><span class="chip">Arduino</span><span class="chip">TuSimple · KITTI</span></div>
+   <a class="src" href="https://github.com/anithbasilbabu/laneverse-real-time-lane-detection" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>Source code</a>
+  </div>
+ </article>
+
+ <div class="grid">
+  <article class="card rv" data-gal>
+   <button class="cover" type="button" aria-label="Enlarge image"><img src="img/fpga-board.jpg" alt="Basys-3 FPGA board running the lighting controller" data-cap="Basys-3 FPGA board running the lighting controller" loading="lazy"></button>
+   <div class="thumbs" role="group" aria-label="Project images">
+    <button type="button" aria-pressed="true" data-src="img/fpga-board.jpg" data-cap="Basys-3 FPGA board running the lighting controller" aria-label="FPGA board"><img src="img/fpga-board.jpg" alt="" loading="lazy"></button>
+    <button type="button" aria-pressed="false" data-src="img/fpga-rtl.jpg" data-cap="RTL schematic from Xilinx Vivado" aria-label="RTL schematic"><img src="img/fpga-rtl.jpg" alt="" loading="lazy"></button>
+    <button type="button" aria-pressed="false" data-src="img/fpga-wave.jpg" data-cap="Simulation waveform of the FSM and PWM outputs" aria-label="Waveform"><img src="img/fpga-wave.jpg" alt="" loading="lazy"></button>
+   </div>
+   <div class="body">
+    <div class="meta mono"><span>Digital design · FPGA</span><span>Jul – Oct 2025</span></div>
+    <h3>FPGA-Based Smart Adaptive Lighting System</h3>
+    <p class="lede">A light that switches off in daylight, dims when nobody is around and goes full bright when someone walks in.</p>
+    <ul>
+     <li>Wrote the controller in Verilog on a Basys-3 board: an SPI reader for the ambient-light sensor, a motion input and a three-state FSM (off, dim, on).</li>
+     <li>The FSM sets an 8-bit duty cycle for a PWM generator that drives the LED; the whole design uses just 37 LUTs and 93 flip-flops.</li>
+    </ul>
+    <div class="chips"><span class="chip">Verilog</span><span class="chip">Xilinx Vivado</span><span class="chip">FSM</span><span class="chip">PWM</span><span class="chip">SPI</span></div>
+   </div>
+  </article>
+
+  <article class="card rv" data-gal>
+   <button class="cover" type="button" aria-label="Enlarge image"><img src="img/counter-conveyor.jpg" alt="Conveyor belt with the counter board showing a count on two 7-segment displays" data-cap="The conveyor and counter board, counting objects on two 7-segment displays" loading="lazy"></button>
+   <div class="thumbs" role="group" aria-label="Project images">
+    <button type="button" aria-pressed="true" data-src="img/counter-conveyor.jpg" data-cap="The conveyor and counter board, counting objects on two 7-segment displays" aria-label="Conveyor"><img src="img/counter-conveyor.jpg" alt="" loading="lazy"></button>
+    <button type="button" aria-pressed="false" data-src="img/counter-pcb.jpg" data-cap="Our soldered counter PCB with two 7-segment displays" aria-label="Counter PCB"><img src="img/counter-pcb.jpg" alt="" loading="lazy"></button>
+    <button type="button" aria-pressed="false" data-src="img/counter-layout.jpg" data-cap="PCB layout of the counter system" aria-label="PCB layout"><img src="img/counter-layout.jpg" alt="" loading="lazy"></button>
+    <button type="button" aria-pressed="false" data-src="img/counter-present.jpg" data-cap="Presenting the project with my teammate at the Open Lab exhibition" aria-label="Presenting the project"><img src="img/counter-present.jpg" alt="" loading="lazy"></button>
+   </div>
+   <div class="body">
+    <div class="meta mono"><span>Discrete logic · PCB</span><span>Dec 2025 – Mar 2026</span></div>
+    <h3>2-Digit Object Counter with Conveyor</h3>
+    <p class="lede">A conveyor that counts every object passing by, from 00 to 99, built without a single microcontroller.</p>
+    <ul>
+     <li>An IR sensor and LM358 comparator detect each object; a 555 timer turns that into one clean pulse for the CD4033 decade counters.</li>
+     <li>Simulated in Proteus, designed our own PCB, built the conveyor and presented it at the department's Open Lab exhibition.</li>
+    </ul>
+    <div class="chips"><span class="chip">LM358</span><span class="chip">555 timer</span><span class="chip">CD4033</span><span class="chip">Proteus</span><span class="chip">PCB design</span></div>
+   </div>
+  </article>
+
+  <article class="card rv" data-gal>
+   <button class="cover" type="button" aria-label="Enlarge image"><img src="img/ecg-scope.jpg" alt="Oscilloscope showing the small input signal and the amplified output" data-cap="Oscilloscope: small input (yellow) and amplified output (green)" loading="lazy"></button>
+   <div class="thumbs" role="group" aria-label="Project images">
+    <button type="button" aria-pressed="true" data-src="img/ecg-scope.jpg" data-cap="Oscilloscope: small input (yellow) and amplified output (green)" aria-label="Oscilloscope"><img src="img/ecg-scope.jpg" alt="" loading="lazy"></button>
+    <button type="button" aria-pressed="false" data-src="img/ecg-board.jpg" data-cap="The amplifier built and tested on a breadboard" aria-label="Breadboard"><img src="img/ecg-board.jpg" alt="" loading="lazy"></button>
+    <button type="button" aria-pressed="false" data-src="img/ecg-pcb.jpg" data-cap="PCB layout of the ECG amplifier" aria-label="PCB layout"><img src="img/ecg-pcb.jpg" alt="" loading="lazy"></button>
+   </div>
+   <div class="body">
+    <div class="meta mono"><span>Analog design</span><span>Dec 2024 – Apr 2025</span></div>
+    <h3>ECG Amplifier with Linearly Variable Gain</h3>
+    <p class="lede">An amplifier that lifts tiny heart signals to a readable level, with a knob to set exactly how much.</p>
+    <ul>
+     <li>Voltage followers feed an LM741 difference amplifier for good common-mode rejection, then a stage with a potentiometer for linear gain control.</li>
+     <li>Simulated in LTspice, built on a breadboard, checked on the oscilloscope and laid out as a PCB.</li>
+    </ul>
+    <div class="chips"><span class="chip">LM741</span><span class="chip">LTspice</span><span class="chip">Op-amps</span><span class="chip">PCB layout</span></div>
+   </div>
+  </article>
+
+  <article class="card rv">
+   <div class="cover" style="cursor:default">
+    <svg class="sdn" viewBox="0 0 400 250" role="img" aria-label="Diagram of a software-defined network: a controller above three switches connected to hosts">
+     <defs><style>.n{fill:#141417;stroke:#f0a646;stroke-width:1.6}.h{fill:#141417;stroke:#6f6d74;stroke-width:1.4}.t{font:600 11px "JetBrains Mono",monospace;fill:#f3f1ec;text-anchor:middle}.l{stroke:#3a3a42;stroke-width:1.6}.c{stroke:#f0a646;stroke-width:1.4;stroke-dasharray:4 5}</style></defs>
+     <path class="c" d="M200 62 L90 130M200 62 L200 130M200 62 L310 130"/>
+     <path class="l" d="M90 130 L200 130 L310 130M90 130 L50 200M90 130 L130 200M200 130 L200 200M310 130 L270 200M310 130 L350 200"/>
+     <rect class="n" x="150" y="30" width="100" height="32" rx="8"/><text class="t" x="200" y="50">POX</text>
+     <rect class="n" x="66" y="116" width="48" height="28" rx="7"/><text class="t" x="90" y="134">s1</text>
+     <rect class="n" x="176" y="116" width="48" height="28" rx="7"/><text class="t" x="200" y="134">s2</text>
+     <rect class="n" x="286" y="116" width="48" height="28" rx="7"/><text class="t" x="310" y="134">s3</text>
+     <g><circle class="h" cx="50" cy="206" r="14"/><circle class="h" cx="130" cy="206" r="14"/><circle class="h" cx="200" cy="206" r="14"/><circle class="h" cx="270" cy="206" r="14"/><circle class="h" cx="350" cy="206" r="14"/></g>
+     <g class="t" style="font-size:9.5px;fill:#a3a1a8"><text x="50" y="209">h1</text><text x="130" y="209">h2</text><text x="200" y="209">h3</text><text x="270" y="209">h4</text><text x="350" y="209">h5</text></g>
+    </svg>
+   </div>
+   <div class="body">
+    <div class="meta mono"><span>Networking</span><span>Aug – Oct 2026</span></div>
+    <h3>Software Defined Networking with Mininet</h3>
+    <p class="lede">Building virtual networks in code and letting a central controller decide how every packet moves.</p>
+    <ul>
+     <li>Created custom topologies in Mininet and Python with virtual hosts, OpenFlow switches and links.</li>
+     <li>Set up forwarding with the POX controller and Open vSwitch flow tables, verified with connectivity and bandwidth tests.</li>
+    </ul>
+    <div class="chips"><span class="chip">Mininet</span><span class="chip">Python</span><span class="chip">POX</span><span class="chip">Open vSwitch</span><span class="chip">OpenFlow</span></div>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="band" id="research" aria-labelledby="h-res">
+ <div class="head">
+  <div><span class="kick mono">Research & recognition</span><h2 id="h-res">Beyond the bench.</h2></div>
+ </div>
+ <article class="paper rv">
+  <div class="seal"><svg><use href="#i-paper"/></svg></div>
+  <div>
+   <span class="flag mono">Accepted · first author</span>
+   <h3>Lightweight Deep Learning Framework for Real-Time Multi-Class Road Object Perception in Dynamic Traffic Environments</h3>
+   <p>Accepted at MCT4SD 2026 in Manila, Philippines (Paper ID 369), to be presented on 12 December 2026. Co-authored with Karthik KS, Kosuri Harshith Adithya and my guide, Dr. Ganesan M.</p>
+   <div class="row"><span class="chip">Deep learning</span><span class="chip">Autonomous vehicles</span><span class="chip">Edge AI</span></div>
+  </div>
+ </article>
+ <div class="wins">
+  <div class="win rv"><span class="ico"><svg><use href="#i-mic"/></svg></span><div><h3>Amrita Toastmasters Club</h3><p>Member, working on public speaking and leadership alongside engineering.</p></div></div>
+  <div class="win rv"><span class="ico"><svg><use href="#i-check"/></svg></span><div><h3>Open Lab exhibition</h3><p>Presented the conveyor counter to faculty and visitors with my teammate.</p></div></div>
+ </div>
+</section>
+
+<section class="band" id="experience" aria-labelledby="h-exp">
+ <div class="head">
+  <div><span class="kick mono">Industry</span><h2 id="h-exp">Experience.</h2></div>
+  <p>Two internships on real factory floors, in medical electronics and industrial automation.</p>
+ </div>
+ <div class="tl">
+  <article class="job rv">
+   <div><div class="when mono">Apr – May 2026</div><div class="where">Palakkad, Kerala · On-site</div></div>
+   <div>
+    <h3>In-plant Trainee</h3>
+    <div class="co">BPL Medical Technologies</div>
+    <ul>
+     <li>In-plant training in medical electronics manufacturing, including PCB assembly and electronic unit integration.</li>
+     <li>Hands-on exposure to quality inspection, testing procedures, electronic components and production processes.</li>
+    </ul>
+    <span class="cert"><svg><use href="#i-check"/></svg>Certificate of completion</span>
+   </div>
+  </article>
+  <article class="job rv">
+   <div><div class="when mono">Mar – Apr 2026</div><div class="where">Kanjikode, Palakkad · On-site</div></div>
+   <div>
+    <h3>Intern</h3>
+    <div class="co">Sinicon Controls Pvt. Ltd.</div>
+    <ul>
+     <li>Exposure to industrial automation, electrical control systems and manufacturing workflows.</li>
+     <li>Observed industrial panel wiring, control-system practices and equipment testing.</li>
+    </ul>
+    <span class="cert"><svg><use href="#i-check"/></svg>Certificate of completion</span>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="band" id="about" aria-labelledby="h-about">
+ <div class="head"><div><span class="kick mono">About</span><h2 id="h-about">A bit about me.</h2></div></div>
+ <div class="about">
+  <div class="pic rv"><img src="img/campus.jpg" alt="Anith sitting on rocks in a palm-lined campus garden" loading="lazy"></div>
+  <div class="txt rv">
+   <p>I’m Anith, a final-year <strong>Electronics and Communication Engineering</strong> student at Amrita School of Engineering, Coimbatore, from Palakkad, Kerala.</p>
+   <p>I like turning ideas into working systems, whether that’s building habits that stick or turning circuits into automated systems.</p>
+   <p>I believe in myself, and I don’t give up when something doesn’t work the first time. That’s what keeps me going whenever I face a setback.</p>
+   <p>I’m looking for my first role in 2027, in <strong>core electronics</strong> or in <strong>software and IT</strong>. Always happy to connect and learn from people in the field.</p>
+   <div class="edu">
+    <div><span class="y mono">2023 – 2027</span><span><b>B.Tech, Electronics and Communication Engineering</b><small>Amrita School of Engineering, Coimbatore</small></span><span class="g"></span></div>
+    <div><span class="y mono">2021 – 2022</span><span><b>NTC, Computer Operator and Programming Assistant</b><small>Government ITI Malampuzha</small></span><span class="g">81.7%</span></div>
+    <div><span class="y mono">2020 – 2022</span><span><b>Higher Secondary (Class XII)</b><small>Bharatha Matha HSS, Palakkad</small></span><span class="g">93.9%</span></div>
+    <div><span class="y mono">2019</span><span><b>Secondary (Class X)</b><small>Kendriya Vidyalaya Kanjikode</small></span><span class="g">80.6%</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="skills" aria-labelledby="h-skills">
+ <div class="head"><div><span class="kick mono">Toolbox</span><h2 id="h-skills">What I work with.</h2></div></div>
+ <div class="skills">
+  <div class="sk rv"><h3><svg><use href="#i-cpu"/></svg>Digital & FPGA</h3><div class="chips"><span class="chip">Verilog HDL</span><span class="chip">FSM design</span><span class="chip">PWM</span><span class="chip">Xilinx Vivado</span><span class="chip">ModelSim</span></div></div>
+  <div class="sk rv"><h3><svg><use href="#i-chip"/></svg>Embedded</h3><div class="chips"><span class="chip">Embedded C</span><span class="chip">Arduino</span><span class="chip">Raspberry Pi</span><span class="chip">Keil µVision</span><span class="chip">Sensors</span><span class="chip">UART</span></div></div>
+  <div class="sk rv"><h3><svg><use href="#i-wave"/></svg>Circuits & PCB</h3><div class="chips"><span class="chip">Analog circuits</span><span class="chip">Digital logic</span><span class="chip">Op-amps</span><span class="chip">PCB design</span><span class="chip">KiCad</span><span class="chip">LTspice</span><span class="chip">Proteus</span></div></div>
+  <div class="sk rv"><h3><svg><use href="#i-code"/></svg>Programming</h3><div class="chips"><span class="chip">C</span><span class="chip">C++</span><span class="chip">Python</span><span class="chip">Linux</span></div></div>
+  <div class="sk rv"><h3><svg><use href="#i-brain"/></svg>AI & vision</h3><div class="chips"><span class="chip">TensorFlow</span><span class="chip">TFLite</span><span class="chip">OpenCV</span><span class="chip">CNN-BiLSTM</span></div></div>
+  <div class="sk rv"><h3><svg><use href="#i-net"/></svg>Networking & languages</h3><div class="chips"><span class="chip">SDN</span><span class="chip">Mininet</span><span class="chip">English</span><span class="chip">Malayalam</span><span class="chip">Tamil</span><span class="chip">Hindi</span></div></div>
+ </div>
+</section>
+</div>
+
+<section class="contact" id="contact" aria-labelledby="h-contact">
+ <div class="wrap in">
+  <div>
+   <span class="kick mono">Contact</span>
+   <h2 id="h-contact">Let’s build<br>something <span>real.</span></h2>
+   <p>Open to 2027 fresher roles in core electronics, embedded systems and software. My inbox is always open.</p>
+   <div class="btns">
+    <a class="btn p" href="mailto:anithbasil1@gmail.com"><svg><use href="#i-mail"/></svg>anithbasil1@gmail.com</a>
+    <a class="btn s" href="https://www.linkedin.com/in/anith-basil-babu/" target="_blank" rel="noopener"><svg><use href="#i-in"/></svg>LinkedIn</a>
+   </div>
+  </div>
+  <div class="chipboard" aria-hidden="true">
+   <svg viewBox="0 0 240 240">
+    <g fill="none" stroke="#2a2a30" stroke-width="2">
+     <path d="M20 60h50v40h30M20 120h80M20 180h50v-40h30M220 60h-50v40h-30M220 120h-80M220 180h-50v-40h-30M90 20v70M150 20v70M90 220v-70M150 220v-70"/>
+    </g>
+    <path class="trace" d="M20 60h50v40h30"/><path class="trace b" d="M220 120h-80"/><path class="trace c" d="M150 220v-70"/>
+    <path class="trace b" d="M90 20v70"/><path class="trace c" d="M20 180h50v-40h30"/><path class="trace" d="M220 180h-50v-40h-30"/>
+    <rect x="90" y="90" width="60" height="60" rx="10" fill="#141417" stroke="#f0a646" stroke-width="2"/>
+    <text x="120" y="126" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="20" fill="#f3f1ec">AB</text>
+    <g fill="#f0a646"><circle cx="20" cy="60" r="4"/><circle cx="20" cy="120" r="4"/><circle cx="20" cy="180" r="4"/><circle cx="220" cy="60" r="4"/><circle cx="220" cy="120" r="4"/><circle cx="220" cy="180" r="4"/><circle cx="90" cy="20" r="4"/><circle cx="150" cy="20" r="4"/><circle cx="90" cy="220" r="4"/><circle cx="150" cy="220" r="4"/></g>
+   </svg>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="soc">
+   <a href="https://github.com/anithbasilbabu" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-gh"/></svg></a>
+   <a href="https://www.linkedin.com/in/anith-basil-babu/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a>
+   <a href="mailto:anithbasil1@gmail.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a>
+   <a href="Anith_Basil_Babu_Resume.pdf" download aria-label="Download resume"><svg><use href="#i-dl"/></svg></a>
+  </div>
+  <small class="mono">© 2026 Anith Basil Babu · Palakkad, Kerala</small>
+ </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Image viewer">
+ <button class="x" type="button" aria-label="Close">×</button>
+ <img id="lbimg" alt="">
+ <p id="lbcap"></p>
+</dialog>
+
+<script>
+(function(){
+ // galleries: thumbnails swap the cover
+ document.querySelectorAll('[data-gal]').forEach(function(card){
+  var cover=card.querySelector('.cover img');
+  card.querySelectorAll('.thumbs button').forEach(function(b){
+   b.addEventListener('click',function(){
+    cover.src=b.dataset.src; cover.dataset.cap=b.dataset.cap; cover.alt=b.dataset.cap;
+    card.querySelectorAll('.thumbs button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+   });
+  });
+ });
+ // lightbox
+ var lb=document.getElementById('lb'),li=document.getElementById('lbimg'),lc=document.getElementById('lbcap');
+ document.querySelectorAll('button.cover').forEach(function(c){
+  c.addEventListener('click',function(){
+   var im=c.querySelector('img'); li.src=im.src; li.alt=im.alt; lc.textContent=im.dataset.cap||im.alt;
+   if(lb.showModal) lb.showModal();
+  });
+ });
+ lb.querySelector('.x').addEventListener('click',function(){lb.close()});
+ lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
+ // reveal on scroll
+ var rv=document.querySelectorAll('.rv');
+ if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  rv.forEach(function(el){io.observe(el)});
+ } else rv.forEach(function(el){el.classList.add('in')});
+ // active nav
+ var links=[].slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+ var map={top:links[0]};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+ var secs=['projects','research','experience','about','skills','contact'].map(function(id){return document.getElementById(id)});
+ function onScroll(){
+  var y=window.scrollY+window.innerHeight*0.35, cur='top';
+  secs.forEach(function(s){if(s.offsetTop<=y)cur=s.id});
+  if(cur==='research')cur='projects'; if(cur==='skills'||cur==='contact')cur='about';
+  links.forEach(function(a){a.classList.toggle('on',a===map[cur])});
+ }
+ window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+ // mobile: show "Home" label under the home icon
+ var mq=window.matchMedia('(max-width:720px)');
+ function lbl(){document.querySelectorAll('.nav a.home .lb').forEach(function(s){s.style.display=mq.matches?'inline':'none'})}
+ mq.addEventListener?mq.addEventListener('change',lbl):mq.addListener(lbl);lbl();
+ // resume download: a plain link on any normal host; inside Claude's viewer, save through the downloads capability
+ var dl=null,pdf=null;
+ if(window.claude&&typeof window.claude.use==='function'){
+  window.claude.use('downloads').then(function(d){
+   dl=d; if(d) fetch('Anith_Basil_Babu_Resume.pdf').then(function(r){return r.blob()}).then(function(b){pdf=b}).catch(function(){});
+  }).catch(function(){});
+ }
+ document.addEventListener('click',function(e){
+  var a=e.target.closest('a[download]'); if(!a||!dl) return;
+  e.preventDefault();
+  var go=function(b){dl.save({filename:'Anith_Basil_Babu_Resume.pdf',data:b}).catch(function(){})};
+  if(pdf) go(pdf); else fetch(a.getAttribute('href')).then(function(r){return r.blob()}).then(go).catch(function(){});
+ });
+})();
+</script>
+</body>
+</html>
