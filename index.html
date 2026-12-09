@@ -8,16 +8,16 @@
 <meta name="claude:search" content="A dark personal portfolio website for an electronics and communication engineering student. It has a floating pill navigation bar, a hero with his photo, headline stats, project cards with photos and image galleries, a research paper, internships, an about section with education, skills and contact links, and a resume download. Also known as a resume site, personal homepage or developer portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: confident, plain, warm — an engineer who builds things that work.
    IDEA: a dark bench lit by copper traces: every project is shown as real hardware, with photos as proof.
-   COLOUR and TYPE: near-black, warm off-white ink, PCB-copper accent; Space Grotesk headlines, Inter body, JetBrains Mono labels.
+   COLOUR and TYPE: near-black ink, ivory text, violet accent; Playfair Display headlines (classic), Inter body and UI, JetBrains Mono for technical labels.
    LAYOUT: floating pill nav, big hero with photo, stat row, featured project, project grid, research, experience, about, skills, contact. */
 :root{
   --bg:#0b0b0d;--panel:#141417;--panel2:#1b1b1f;--line:#2a2a30;
   --ink:#f3f1ec;--mute:#a3a1a8;--dim:#7d7b83;
-  --cu:#f0a646;--cu2:#ffc477;--cu-ink:#1a1206;
+  --cu:#a78bfa;--cu2:#c4b5fd;--cu-ink:#150f2b;
   --r:22px;
   color-scheme:dark;
 }
@@ -26,7 +26,8 @@ html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;margin:0;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--cu)}
 p{margin:0}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
@@ -36,20 +37,20 @@ p{margin:0}
 /* background trace texture */
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
   background:
-   radial-gradient(900px 520px at 85% -10%,rgba(240,166,70,.12),transparent 60%),
-   radial-gradient(700px 500px at -10% 40%,rgba(240,166,70,.05),transparent 60%),
+   radial-gradient(900px 520px at 85% -10%,rgba(167,139,250,.12),transparent 60%),
+   radial-gradient(700px 500px at -10% 40%,rgba(167,139,250,.05),transparent 60%),
    linear-gradient(var(--bg),var(--bg));}
 
 /* nav */
 .nav{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:50;display:flex;gap:4px;align-items:center;
   padding:6px;border-radius:999px;background:rgba(20,20,23,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   border:1px solid var(--line);box-shadow:0 10px 40px rgba(0,0,0,.45)}
-.nav a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--mute);font:600 15px "Space Grotesk",sans-serif;
+.nav a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--mute);font:600 15px Inter,sans-serif;
   padding:10px 16px;border-radius:999px;white-space:nowrap;transition:color .2s,background .2s}
 .nav a:hover{color:var(--ink)}
 .nav a.on{color:var(--ink);background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line)}
-.nav a.cv{background:var(--ink);color:#111}
-.nav a.cv:hover{background:#fff}
+.nav a.cv{background:var(--cu);color:var(--cu-ink)}
+.nav a.cv:hover{background:var(--cu2)}
 .nav svg{width:18px;height:18px;flex:none}
 .nav .lb{display:inline}
 @media (max-width:720px){
@@ -60,19 +61,27 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
   html{scroll-padding-top:24px}
   body{padding-bottom:84px}
 }
-@media (min-width:721px){.nav a.home .ic{display:none}.nav a:not(.home):not(.cv) svg{display:none}}
+@media (min-width:721px){.nav a.home .ic{display:none}.nav a:not(.home):not(.cv) svg{display:none}
+ .nav{left:0;right:0;top:0;transform:none;border-radius:0;border:0;border-bottom:1px solid transparent;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;gap:6px;padding:16px max(5vw,calc((100% - 1036px)/2));transition:background .3s,border-color .3s}
+ .nav.sc{background:rgba(11,11,13,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+ .nav a{border-radius:0;padding:10px 14px}
+ .nav a.on{background:none;box-shadow:inset 0 -2px 0 var(--cu)}
+ .nav a.home{margin-right:auto;padding-left:0;font:italic 600 22px "Playfair Display",Georgia,serif;color:var(--ink);box-shadow:none!important}
+ .nav a.cv{margin-left:10px;border-radius:999px;padding:9px 18px;background:transparent;color:var(--cu2);box-shadow:inset 0 0 0 1.5px var(--cu)}
+ .nav a.cv:hover{background:var(--cu);color:var(--cu-ink)}}
 
 /* hero */
 .hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:center;padding:130px 0 70px}
-.hi{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 16px;font-size:13.5px;color:var(--mute)}
+.hi{display:inline-flex;align-items:center;gap:12px;font:600 12.5px Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.hi::before{content:"";width:34px;height:1px;background:var(--cu)}
+@media (max-width:420px){.hi{letter-spacing:.14em;font-size:11.5px}.hi::before{width:22px}}
 .hi i{width:8px;height:8px;border-radius:50%;background:#43d17a;box-shadow:0 0 0 0 rgba(67,209,122,.6);animation:ping 2.4s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 9px rgba(67,209,122,0)}100%{box-shadow:0 0 0 0 rgba(67,209,122,0)}}
-.hero h1{font-size:clamp(44px,5.8vw,86px);font-weight:700;margin:26px 0 24px}
-.hero h1 span{display:block;color:#6f6d74}
-.hero h1 em{font-style:normal;color:var(--cu)}
+.hero h1{font-size:clamp(44px,5.6vw,84px);font-weight:600;margin:24px 0 26px;line-height:1.04}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--cu)}
 .sub{font-size:clamp(18px,1.6vw,22px);color:#cfccd3;max-width:36ch;line-height:1.5}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font:600 17px "Space Grotesk",sans-serif;text-decoration:none;transition:transform .2s,background .2s}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font:600 17px Inter,sans-serif;text-decoration:none;transition:transform .2s,background .2s}
 .btn:hover{transform:translateY(-2px)}
 .btn svg{width:18px;height:18px}
 .btn.p{background:var(--cu);color:var(--cu-ink)}
@@ -83,14 +92,15 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
 .soc a:hover{border-color:var(--cu);color:var(--cu)}
 .soc svg{width:20px;height:20px}
 .photo{position:relative;justify-self:end;width:min(100%,430px)}
-.photo .frame{border-radius:32px;overflow:hidden;aspect-ratio:4/5;background:#ddd;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06)}
+.photo .frame{border-radius:999px 999px 28px 28px;overflow:hidden;aspect-ratio:4/5;background:#ddd;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06)}
 .photo .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.photo::before{content:"";position:absolute;inset:-18px -18px auto auto;width:62%;height:62%;border-top:2px solid var(--cu);border-right:2px solid var(--cu);border-radius:0 40px 0 0;opacity:.55}
-.photo::after{content:"";position:absolute;inset:auto auto -18px -18px;width:40%;height:40%;border-bottom:2px solid var(--cu);border-left:2px solid var(--cu);border-radius:0 0 0 40px;opacity:.35}
+.photo::before{content:"";position:absolute;inset:0;transform:translate(18px,18px);border:1.5px solid var(--cu);border-radius:999px 999px 28px 28px;opacity:.6;z-index:-1}
+.photo::after{content:"✦";position:absolute;left:-26px;top:22%;color:var(--cu);font-size:22px;opacity:.8}
+.photo{isolation:isolate}
 .badge{position:absolute;left:-22px;bottom:34px;display:flex;align-items:center;gap:10px;background:rgba(20,20,23,.92);border:1px solid var(--line);border-radius:16px;padding:12px 16px;backdrop-filter:blur(8px);box-shadow:0 14px 40px rgba(0,0,0,.5)}
-.badge b{font:600 15px "Space Grotesk",sans-serif;display:block}
+.badge b{font:600 15px Inter,sans-serif;display:block}
 .badge small{color:var(--mute);font-size:12.5px}
-.badge .dot{width:34px;height:34px;border-radius:10px;background:rgba(240,166,70,.14);display:grid;place-items:center;color:var(--cu)}
+.badge .dot{width:34px;height:34px;border-radius:10px;background:rgba(167,139,250,.14);display:grid;place-items:center;color:var(--cu)}
 .badge svg{width:18px;height:18px}
 @media (max-width:900px){
   .hero{grid-template-columns:minmax(0,1fr);min-height:auto;padding:110px 0 56px}
@@ -103,16 +113,17 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
 .stats{border-block:1px solid var(--line);padding:clamp(40px,6vw,76px) 0}
 .stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
 .st{text-align:center}
-.st b{display:block;font:700 clamp(40px,5vw,64px)/1 "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.st b{display:block;font:600 clamp(42px,5vw,66px)/1 "Playfair Display",Georgia,serif;letter-spacing:-.01em}
 .st b sup{font-size:.45em;color:var(--cu);vertical-align:.9em;margin-left:2px}
 .st span{display:block;margin:12px auto 0;color:var(--mute);max-width:22ch;font-size:15.5px;line-height:1.45}
 @media (max-width:760px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}}
 
 /* sections */
 section.band{padding:clamp(70px,9vw,120px) 0 0}
-.kick{font-size:13.5px;color:var(--mute);text-transform:uppercase}
+.kick{display:inline-flex;align-items:center;gap:12px;font:600 12.5px Inter,sans-serif!important;letter-spacing:.22em!important;color:var(--cu2);text-transform:uppercase}
+.kick::before{content:"";width:34px;height:1px;background:var(--cu)}
 .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 30px;margin-bottom:clamp(30px,4vw,52px)}
-.head h2{font-size:clamp(44px,6vw,76px);font-weight:700;margin-top:12px}
+.head h2{font-size:clamp(42px,5.6vw,72px);font-weight:600;margin-top:14px}
 .head p{color:var(--mute);max-width:44ch}
 
 /* project cards */
@@ -120,7 +131,10 @@ section.band{padding:clamp(70px,9vw,120px) 0 0}
 .cover{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000;cursor:zoom-in;border:0;padding:0;display:block;width:100%}
 .cover img,.cover video{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .card:hover .cover img{transform:scale(1.03)}
-.thumbs{display:flex;gap:8px;padding:12px 28px 0}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;padding:12px 28px 0}
+.cover img.fit{object-fit:contain;background:#000}
+.note{font-size:14.5px;color:var(--mute);background:#0f0f12;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.note b{color:var(--cu2);font-weight:600}
 .thumbs button{width:58px;height:42px;border-radius:9px;overflow:hidden;border:1px solid var(--line);padding:0;background:#000;cursor:pointer;opacity:.6;transition:opacity .2s,border-color .2s}
 .thumbs button img{width:100%;height:100%;object-fit:cover}
 .thumbs button[aria-pressed=true],.thumbs button:hover{opacity:1;border-color:var(--cu)}
@@ -140,12 +154,12 @@ section.band{padding:clamp(70px,9vw,120px) 0 0}
 .feat .left .thumbs{padding:12px 16px 16px;background:var(--panel)}
 .feat .body{padding:34px 36px 36px}
 .feat h3{font-size:clamp(28px,3vw,40px)}
-.flag{display:inline-flex;align-self:flex-start;gap:8px;align-items:center;background:rgba(240,166,70,.12);color:var(--cu2);border:1px solid rgba(240,166,70,.35);border-radius:999px;padding:5px 12px;font-size:12.5px}
+.flag{display:inline-flex;align-self:flex-start;gap:8px;align-items:center;background:rgba(167,139,250,.12);color:var(--cu2);border:1px solid rgba(167,139,250,.35);border-radius:999px;padding:5px 12px;font-size:12.5px}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:4px}
 .nums div{background:#0f0f12;border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px}
-.nums b{display:block;font:700 24px "Space Grotesk",sans-serif}
+.nums b{display:block;font:600 25px "Playfair Display",Georgia,serif}
 .nums span{color:var(--mute);font-size:13px;line-height:1.35;display:block;margin-top:4px}
-.src{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;border-radius:999px;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;font:600 16px "Space Grotesk",sans-serif;margin-top:8px;transition:background .2s}
+.src{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;border-radius:999px;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;font:600 16px Inter,sans-serif;margin-top:8px;transition:background .2s}
 .src:hover{background:#26262c}
 .src svg{width:18px;height:18px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
@@ -154,8 +168,8 @@ section.band{padding:clamp(70px,9vw,120px) 0 0}
 .sdn{width:100%;height:100%;background:radial-gradient(circle at 50% 40%,#1d1a14,#0b0b0d)}
 
 /* research */
-.paper{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;background:linear-gradient(135deg,#1a1610,#121214 55%);border:1px solid #3a2c18;border-radius:var(--r);padding:clamp(26px,4vw,46px)}
-.paper .seal{width:clamp(72px,9vw,110px);aspect-ratio:1;border-radius:24px;background:rgba(240,166,70,.12);border:1px solid rgba(240,166,70,.4);display:grid;place-items:center;color:var(--cu)}
+.paper{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;background:linear-gradient(135deg,#17132a,#121214 55%);border:1px solid #2f2752;border-radius:var(--r);padding:clamp(26px,4vw,46px)}
+.paper .seal{width:clamp(72px,9vw,110px);aspect-ratio:1;border-radius:24px;background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.4);display:grid;place-items:center;color:var(--cu)}
 .paper .seal svg{width:46%;height:46%}
 .paper h3{font-size:clamp(22px,2.6vw,32px);font-weight:600;margin:14px 0 14px}
 .paper p{color:#c9c6cd}
@@ -175,7 +189,7 @@ section.band{padding:clamp(70px,9vw,120px) 0 0}
 .job .when{color:var(--dim);font-size:13.5px}
 .job .where{color:var(--mute);margin-top:6px;font-size:15px}
 .job h3{font-size:clamp(24px,2.4vw,30px);font-weight:600}
-.job .co{color:var(--cu2);font:600 17px "Space Grotesk",sans-serif;margin-top:6px}
+.job .co{color:var(--cu2);font:600 17px Inter,sans-serif;margin-top:6px}
 .job ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
 .job li{position:relative;padding-left:20px;color:#bdbac2}
 .job li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--cu)}
@@ -192,7 +206,7 @@ section.band{padding:clamp(70px,9vw,120px) 0 0}
 .edu{margin-top:34px;display:grid;gap:0;border-top:1px solid var(--line)}
 .edu div{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .edu .y{color:var(--dim);font-size:13px}
-.edu b{font:600 17px "Space Grotesk",sans-serif;display:block}
+.edu b{font:600 17px Inter,sans-serif;display:block}
 .edu small{color:var(--mute);font-size:14.5px}
 .edu .g{font:500 15px "JetBrains Mono",monospace;color:var(--cu2)}
 @media (max-width:820px){.about{grid-template-columns:minmax(0,1fr)}.about .pic{position:static;max-width:420px;aspect-ratio:1}}
@@ -210,7 +224,7 @@ section.band{padding:clamp(70px,9vw,120px) 0 0}
 /* contact */
 .contact{padding:clamp(90px,12vw,160px) 0 clamp(60px,8vw,90px)}
 .contact .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:center}
-.contact h2{font-size:clamp(46px,6.4vw,92px);font-weight:700;margin:16px 0 22px}
+.contact h2{font-size:clamp(46px,6.2vw,88px);font-weight:600;margin:18px 0 22px}
 .contact h2 span{color:var(--cu)}
 .contact p{font-size:clamp(18px,1.8vw,22px);color:#cfccd3;max-width:40ch}
 .chipboard{justify-self:center;width:min(100%,320px)}
@@ -262,7 +276,7 @@ dialog.lb .x{position:fixed;top:16px;right:16px;width:48px;height:48px;border-ra
 </svg>
 
 <nav class="nav" aria-label="Sections">
- <a href="#top" class="home on"><svg class="ic"><use href="#i-home"/></svg><span class="nm">Anith</span><span class="ic lb" style="display:none">Home</span></a>
+ <a href="#top" class="home on"><svg class="ic"><use href="#i-home"/></svg><span class="nm">Anith Basil Babu</span><span class="ic lb" style="display:none">Home</span></a>
  <a href="#projects"><svg><use href="#i-chip"/></svg><span class="lb">Projects</span></a>
  <a href="#experience"><svg><use href="#i-brief"/></svg><span class="lb">Experience</span></a>
  <a href="#about"><svg><use href="#i-user"/></svg><span class="lb">About</span></a>
@@ -273,8 +287,8 @@ dialog.lb .x{position:fixed;top:16px;right:16px;width:48px;height:48px;border-ra
 <div class="wrap">
  <header class="hero">
   <div>
-   <span class="hi mono"><i></i>Hi, I'm Anith Basil Babu</span>
-   <h1>Turning ideas<span>into working <em>systems.</em></span></h1>
+   <span class="hi">ECE <i></i> Amrita · Class of 2027</span>
+   <h1>Turning ideas<br>into <em>working systems.</em></h1>
    <p class="sub">Final-year Electronics and Communication Engineering student at Amrita School of Engineering. I build across circuits, FPGAs, embedded hardware and lightweight AI.</p>
    <div class="btns">
     <a class="btn p" href="#projects">See my work<svg><use href="#i-arrow"/></svg></a>
@@ -295,7 +309,7 @@ dialog.lb .x{position:fixed;top:16px;right:16px;width:48px;height:48px;border-ra
 
 <div class="stats">
  <div class="wrap">
-  <div class="st rv"><b>95.8<sup>%</sup></b><span>lane-detection accuracy on the TuSimple dataset</span></div>
+  <div class="st rv"><b>96.5<sup>%</sup></b><span>lane pixel accuracy of my lane model on TuSimple</span></div>
   <div class="st rv"><b>1.12<sup>M</sup></b><span>parameters in my lane model, against about 8.5M for a standard U-Net</span></div>
   <div class="st rv"><b>1</b><span>first-author paper accepted at MCT4SD 2026, Manila</span></div>
   <div class="st rv"><b>4</b><span>projects built and tested on real hardware</span></div>
@@ -305,37 +319,42 @@ dialog.lb .x{position:fixed;top:16px;right:16px;width:48px;height:48px;border-ra
 <div class="wrap">
 <section class="band" id="projects" aria-labelledby="h-proj">
  <div class="head">
-  <div><span class="kick mono">Selected work</span><h2 id="h-proj">Key work.</h2></div>
+  <div><span class="kick">Selected work</span><h2 id="h-proj">Selected <em>projects.</em></h2></div>
   <p>From analog circuits and discrete logic to FPGA design and an AI-driven robot car. Click any picture to enlarge it.</p>
  </div>
 
  <article class="card feat rv" data-gal>
   <div class="left">
-   <button class="cover" type="button" aria-label="Enlarge image"><img src="img/lane-car.jpg" alt="Top view of the prototype robot car with Arduino, L298N driver and battery pack" data-cap="The prototype car: Arduino Uno, L298N motor driver and Li-ion pack"></button>
+   <button class="cover" type="button" aria-label="Enlarge image"><img src="img/lane-track.jpg" alt="The self-driving car on the home-made track with black sheets and white lane lines" data-cap="The car on our home-made track: black sheets, white edge lines and a dashed centre line"></button>
    <div class="thumbs" role="group" aria-label="Project images">
-    <button type="button" aria-pressed="true" data-src="img/lane-car.jpg" data-cap="The prototype car: Arduino Uno, L298N motor driver and Li-ion pack" aria-label="Prototype car"><img src="img/lane-car.jpg" alt=""></button>
-    <button type="button" aria-pressed="false" data-src="img/lane-detect.jpg" data-cap="Predicted lanes (green) on multi-lane highway scenes, with the steering decision for each frame" aria-label="Lane detection results"><img src="img/lane-detect.jpg" alt=""></button>
-    <button type="button" aria-pressed="false" data-src="img/lane-obstacle.jpg" data-cap="Obstacle model on KITTI scenes: pedestrians and cyclists detected" aria-label="Obstacle detection"><img src="img/lane-obstacle.jpg" alt=""></button>
-    <button type="button" aria-pressed="false" data-src="img/lane-roc.jpg" data-cap="ROC curve of the lane segmenter: AUC 0.989" aria-label="ROC curve"><img src="img/lane-roc.jpg" alt=""></button>
-    <button type="button" aria-pressed="false" data-src="img/lane-ultrasonic.jpg" data-cap="HC-SR04 ultrasonic sensor for the hardware emergency stop" aria-label="Ultrasonic sensor"><img src="img/lane-ultrasonic.jpg" alt=""></button>
+    <button type="button" aria-pressed="true" data-src="img/lane-track.jpg" data-cap="The car on our home-made track: black sheets, white edge lines and a dashed centre line" aria-label="Car on the track"><img src="img/lane-track.jpg" alt=""></button>
+    <button type="button" aria-pressed="false" data-src="img/lane-loop.jpg" data-cap="The full track loop we laid at home: straights and curves, road about 35–40 cm wide" aria-label="Track loop"><img src="img/lane-loop.jpg" alt="" loading="lazy"></button>
+    <button type="button" aria-pressed="false" data-src="img/lane-curve.jpg" data-cap="Live lane output at a curve: green is the AI lane mask, dots are the tracked edges, about 8 FPS" data-fit="contain" aria-label="Lane output at a curve"><img src="img/lane-curve.jpg" alt="" loading="lazy"></button>
+    <button type="button" aria-pressed="false" data-src="img/lane-frames.jpg" data-cap="Frames from a run: the car steers right into the curve (error +0.27 to +0.40)" data-fit="contain" aria-label="Frames steering into the curve"><img src="img/lane-frames.jpg" alt="" loading="lazy"></button>
+    <button type="button" aria-pressed="false" data-src="img/lane-tower.jpg" data-cap="Raspberry Pi AI Camera on the cardboard tower, with the HC-SR04 sensor below" aria-label="Camera tower"><img src="img/lane-tower.jpg" alt="" loading="lazy"></button>
+    <button type="button" aria-pressed="false" data-src="img/lane-car.jpg" data-cap="The chassis: Arduino Uno, L298N motor driver, four TT motors and a 7.4 V Li-ion pack" aria-label="Chassis"><img src="img/lane-car.jpg" alt="" loading="lazy"></button>
+    <button type="button" aria-pressed="false" data-src="img/lane-detect.jpg" data-cap="Lane model on TuSimple highway scenes, with the steering decision for each frame" data-fit="contain" aria-label="Lane detection on TuSimple"><img src="img/lane-detect.jpg" alt="" loading="lazy"></button>
+    <button type="button" aria-pressed="false" data-src="img/lane-obstacle.jpg" data-cap="Obstacle model on KITTI scenes: pedestrians and cyclists detected" data-fit="contain" aria-label="Obstacle detection on KITTI"><img src="img/lane-obstacle.jpg" alt="" loading="lazy"></button>
    </div>
   </div>
   <div class="body">
-   <span class="flag mono">★ Final-year project · ongoing</span>
+   <span class="flag mono">★ Final-year project · team of 3 · ongoing</span>
    <div class="meta mono"><span>Edge AI · Embedded · Robotics</span><span>Aug 2026 – now</span></div>
    <h3>LaneVerse: Real-Time Lane Perception and Collision Avoidance</h3>
-   <p class="lede">A small autonomous car that sees the road with a camera, decides where to steer, and stops on its own before it hits anything.</p>
+   <p class="lede">A small four-wheel car that drives itself on a track we built. A camera sees the road, our own AI model marks the lane lines, and the car steers to stay centred, stopping on its own before it hits anything.</p>
    <div class="nums">
-    <div><b>95.8%</b><span>lane accuracy (TuSimple)</span></div>
-    <div><b>4.3 MB</b><span>lane model, 1.12M parameters</span></div>
-    <div><b>35/35</b><span>obstacle stops in bench tests</span></div>
+    <div><b>96.5%</b><span>lane pixel accuracy (TuSimple)</span></div>
+    <div><b>96.8%</b><span>obstacle accuracy (KITTI, 6 classes)</span></div>
+    <div><b>35/35</b><span>safety stops, up from 13.5%</span></div>
    </div>
    <ul>
-    <li>Designed a lightweight CNN-BiLSTM lane model with an attention-gated decoder; it reaches an AUC of 0.989 while staying small enough for edge hardware.</li>
-    <li>Runs lane, steering and obstacle models on a Raspberry Pi 5 with a Pi AI Camera; a rule-based engine sends LEFT, RIGHT, STRAIGHT, SLOW or STOP to an Arduino over serial at 9600 baud.</li>
-    <li>Rewrote the HC-SR04 firmware with debouncing and hysteresis, so the emergency stop went from blocking 5 of 37 forward commands to all 35 of 35.</li>
+    <li>Trained three models and ran them as TFLite on a Raspberry Pi 5 with the AI Camera: a CNN-BiLSTM lane segmenter (1.12M parameters, 90.7% recall), a KITTI obstacle classifier and a steering regressor.</li>
+    <li>Built the driving loop: crop the road, clean the lane mask with three filters, find the lane centre over four scan rows using the dashed centre line, then PD steering with pivot turns on sharp curves, at about 8 FPS.</li>
+    <li>Arduino firmware handles motors and safety on its own: a 0.5 s watchdog and an ultrasonic block under 20 cm with hysteresis. Look-left, look-right avoidance handled 2 of 2 test cases.</li>
+    <li>Tracked down why the lane model gave the same mask for every picture (double scaling, no crop, BGR colour order). After the fix, lane lines scored 0.87 against 0.02 for background.</li>
    </ul>
-   <div class="chips"><span class="chip">Python</span><span class="chip">TensorFlow / TFLite</span><span class="chip">OpenCV</span><span class="chip">Raspberry Pi 5</span><span class="chip">Arduino</span><span class="chip">TuSimple · KITTI</span></div>
+   <p class="note"><b>Status:</b> straight driving, right curves and lane recovery work on our track. Next: fine-tune the lane model on our own track images for clean full laps.</p>
+   <div class="chips"><span class="chip">Python</span><span class="chip">TensorFlow / TFLite</span><span class="chip">OpenCV</span><span class="chip">Raspberry Pi 5</span><span class="chip">Arduino</span><span class="chip">PD control</span><span class="chip">TuSimple · KITTI</span></div>
    <a class="src" href="https://github.com/anithbasilbabu/laneverse-real-time-lane-detection" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>Source code</a>
   </div>
  </article>
@@ -399,29 +418,25 @@ dialog.lb .x{position:fixed;top:16px;right:16px;width:48px;height:48px;border-ra
    </div>
   </article>
 
-  <article class="card rv">
-   <div class="cover" style="cursor:default">
-    <svg class="sdn" viewBox="0 0 400 250" role="img" aria-label="Diagram of a software-defined network: a controller above three switches connected to hosts">
-     <defs><style>.n{fill:#141417;stroke:#f0a646;stroke-width:1.6}.h{fill:#141417;stroke:#6f6d74;stroke-width:1.4}.t{font:600 11px "JetBrains Mono",monospace;fill:#f3f1ec;text-anchor:middle}.l{stroke:#3a3a42;stroke-width:1.6}.c{stroke:#f0a646;stroke-width:1.4;stroke-dasharray:4 5}</style></defs>
-     <path class="c" d="M200 62 L90 130M200 62 L200 130M200 62 L310 130"/>
-     <path class="l" d="M90 130 L200 130 L310 130M90 130 L50 200M90 130 L130 200M200 130 L200 200M310 130 L270 200M310 130 L350 200"/>
-     <rect class="n" x="150" y="30" width="100" height="32" rx="8"/><text class="t" x="200" y="50">POX</text>
-     <rect class="n" x="66" y="116" width="48" height="28" rx="7"/><text class="t" x="90" y="134">s1</text>
-     <rect class="n" x="176" y="116" width="48" height="28" rx="7"/><text class="t" x="200" y="134">s2</text>
-     <rect class="n" x="286" y="116" width="48" height="28" rx="7"/><text class="t" x="310" y="134">s3</text>
-     <g><circle class="h" cx="50" cy="206" r="14"/><circle class="h" cx="130" cy="206" r="14"/><circle class="h" cx="200" cy="206" r="14"/><circle class="h" cx="270" cy="206" r="14"/><circle class="h" cx="350" cy="206" r="14"/></g>
-     <g class="t" style="font-size:9.5px;fill:#a3a1a8"><text x="50" y="209">h1</text><text x="130" y="209">h2</text><text x="200" y="209">h3</text><text x="270" y="209">h4</text><text x="350" y="209">h5</text></g>
-    </svg>
+  <article class="card rv" data-gal>
+   <button class="cover" type="button" aria-label="Enlarge image"><img src="img/sdn-topology.jpg" alt="Diagram of the emulated network: an SDN controller above three switches, hosts, a NAT gateway and a rogue DHCP server" data-cap="The kinds of networks I built: a central controller, OpenFlow switches, a NAT gateway and a rogue DHCP server" loading="lazy"></button>
+   <div class="thumbs" role="group" aria-label="Project images">
+    <button type="button" aria-pressed="true" data-src="img/sdn-topology.jpg" data-cap="The kinds of networks I built: a central controller, OpenFlow switches, a NAT gateway and a rogue DHCP server" aria-label="Network diagram"><img src="img/sdn-topology.jpg" alt=""></button>
+    <button type="button" aria-pressed="false" data-src="img/sdn-flows.jpg" data-cap="Flow table installed by the Ryu learning switch (OpenFlow 1.3), with the table-miss rule to the controller" data-fit="contain" aria-label="Flow table"><img src="img/sdn-flows.jpg" alt="" loading="lazy"></button>
+    <button type="button" aria-pressed="false" data-src="img/sdn-nat.jpg" data-cap="NAT test: the outside server only sees the gateway address 192.168.1.1, captured with tcpdump" data-fit="contain" aria-label="NAT packet capture"><img src="img/sdn-nat.jpg" alt="" loading="lazy"></button>
+    <button type="button" aria-pressed="false" data-src="img/sdn-macflood.jpg" data-cap="MAC flooding: the switch address table filled with fake MAC addresses" data-fit="contain" aria-label="MAC flooding"><img src="img/sdn-macflood.jpg" alt="" loading="lazy"></button>
+    <button type="button" aria-pressed="false" data-src="img/sdn-dhcp.jpg" data-cap="Rogue DHCP: the victim got its address and default route from the attacker at 10.0.0.66" data-fit="contain" aria-label="Rogue DHCP result"><img src="img/sdn-dhcp.jpg" alt="" loading="lazy"></button>
    </div>
    <div class="body">
-    <div class="meta mono"><span>Networking</span><span>Aug – Oct 2026</span></div>
+    <div class="meta mono"><span>Networking · Security</span><span>Jul – Oct 2026</span></div>
     <h3>Software Defined Networking with Mininet</h3>
-    <p class="lede">Building virtual networks in code and letting a central controller decide how every packet moves.</p>
+    <p class="lede">Built virtual networks in Python, programmed how the switches forward traffic from a central controller, then attacked them to see where they break.</p>
     <ul>
-     <li>Created custom topologies in Mininet and Python with virtual hosts, OpenFlow switches and links.</li>
-     <li>Set up forwarding with the POX controller and Open vSwitch flow tables, verified with connectivity and bandwidth tests.</li>
+     <li>Wrote custom Mininet topologies, set OpenFlow rules by hand with ovs-ofctl, then moved them into POX controller apps for MAC- and IP-based forwarding with different rules per switch. Checked with ping, iperf and Wireshark.</li>
+     <li>Ran a Ryu learning switch on OpenFlow 1.3 and read the flows it installed; built a NAT gateway so private 10.0.0.0/24 hosts reach an outside server, confirmed with tcpdump.</li>
+     <li>Reproduced two LAN attacks: MAC flooding that fills a switch’s address table, and a rogue DHCP server that hands the victim a fake gateway, so its traffic goes to the attacker.</li>
     </ul>
-    <div class="chips"><span class="chip">Mininet</span><span class="chip">Python</span><span class="chip">POX</span><span class="chip">Open vSwitch</span><span class="chip">OpenFlow</span></div>
+    <div class="chips"><span class="chip">Mininet</span><span class="chip">Python</span><span class="chip">POX</span><span class="chip">Ryu</span><span class="chip">OpenFlow</span><span class="chip">Open vSwitch</span><span class="chip">Wireshark</span></div>
    </div>
   </article>
  </div>
@@ -429,7 +444,7 @@ dialog.lb .x{position:fixed;top:16px;right:16px;width:48px;height:48px;border-ra
 
 <section class="band" id="research" aria-labelledby="h-res">
  <div class="head">
-  <div><span class="kick mono">Research & recognition</span><h2 id="h-res">Beyond the bench.</h2></div>
+  <div><span class="kick">Research & recognition</span><h2 id="h-res">Beyond the <em>bench.</em></h2></div>
  </div>
  <article class="paper rv">
   <div class="seal"><svg><use href="#i-paper"/></svg></div>
@@ -448,7 +463,7 @@ dialog.lb .x{position:fixed;top:16px;right:16px;width:48px;height:48px;border-ra
 
 <section class="band" id="experience" aria-labelledby="h-exp">
  <div class="head">
-  <div><span class="kick mono">Industry</span><h2 id="h-exp">Experience.</h2></div>
+  <div><span class="kick">Industry</span><h2 id="h-exp">Industry <em>experience.</em></h2></div>
   <p>Two internships on real factory floors, in medical electronics and industrial automation.</p>
  </div>
  <div class="tl">
@@ -480,7 +495,7 @@ dialog.lb .x{position:fixed;top:16px;right:16px;width:48px;height:48px;border-ra
 </section>
 
 <section class="band" id="about" aria-labelledby="h-about">
- <div class="head"><div><span class="kick mono">About</span><h2 id="h-about">A bit about me.</h2></div></div>
+ <div class="head"><div><span class="kick">About</span><h2 id="h-about">A little <em>about me.</em></h2></div></div>
  <div class="about">
   <div class="pic rv"><img src="img/campus.jpg" alt="Anith sitting on rocks in a palm-lined campus garden" loading="lazy"></div>
   <div class="txt rv">
@@ -499,14 +514,14 @@ dialog.lb .x{position:fixed;top:16px;right:16px;width:48px;height:48px;border-ra
 </section>
 
 <section class="band" id="skills" aria-labelledby="h-skills">
- <div class="head"><div><span class="kick mono">Toolbox</span><h2 id="h-skills">What I work with.</h2></div></div>
+ <div class="head"><div><span class="kick">Toolbox</span><h2 id="h-skills">The <em>toolbox.</em></h2></div></div>
  <div class="skills">
   <div class="sk rv"><h3><svg><use href="#i-cpu"/></svg>Digital & FPGA</h3><div class="chips"><span class="chip">Verilog HDL</span><span class="chip">FSM design</span><span class="chip">PWM</span><span class="chip">Xilinx Vivado</span><span class="chip">ModelSim</span></div></div>
   <div class="sk rv"><h3><svg><use href="#i-chip"/></svg>Embedded</h3><div class="chips"><span class="chip">Embedded C</span><span class="chip">Arduino</span><span class="chip">Raspberry Pi</span><span class="chip">Keil µVision</span><span class="chip">Sensors</span><span class="chip">UART</span></div></div>
   <div class="sk rv"><h3><svg><use href="#i-wave"/></svg>Circuits & PCB</h3><div class="chips"><span class="chip">Analog circuits</span><span class="chip">Digital logic</span><span class="chip">Op-amps</span><span class="chip">PCB design</span><span class="chip">KiCad</span><span class="chip">LTspice</span><span class="chip">Proteus</span></div></div>
   <div class="sk rv"><h3><svg><use href="#i-code"/></svg>Programming</h3><div class="chips"><span class="chip">C</span><span class="chip">C++</span><span class="chip">Python</span><span class="chip">Linux</span></div></div>
   <div class="sk rv"><h3><svg><use href="#i-brain"/></svg>AI & vision</h3><div class="chips"><span class="chip">TensorFlow</span><span class="chip">TFLite</span><span class="chip">OpenCV</span><span class="chip">CNN-BiLSTM</span></div></div>
-  <div class="sk rv"><h3><svg><use href="#i-net"/></svg>Networking & languages</h3><div class="chips"><span class="chip">SDN</span><span class="chip">Mininet</span><span class="chip">English</span><span class="chip">Malayalam</span><span class="chip">Tamil</span><span class="chip">Hindi</span></div></div>
+  <div class="sk rv"><h3><svg><use href="#i-net"/></svg>Networking & languages</h3><div class="chips"><span class="chip">SDN</span><span class="chip">Mininet</span><span class="chip">POX · Ryu</span><span class="chip">NAT · DHCP</span><span class="chip">English</span><span class="chip">Malayalam</span><span class="chip">Tamil</span><span class="chip">Hindi</span></div></div>
  </div>
 </section>
 </div>
@@ -514,8 +529,8 @@ dialog.lb .x{position:fixed;top:16px;right:16px;width:48px;height:48px;border-ra
 <section class="contact" id="contact" aria-labelledby="h-contact">
  <div class="wrap in">
   <div>
-   <span class="kick mono">Contact</span>
-   <h2 id="h-contact">Let’s build<br>something <span>real.</span></h2>
+   <span class="kick">Contact</span>
+   <h2 id="h-contact">Let’s make ideas<br><em>work.</em></h2>
    <p>Open to 2027 fresher roles in core electronics, embedded systems and software. My inbox is always open.</p>
    <div class="btns">
     <a class="btn p" href="mailto:anithbasil1@gmail.com"><svg><use href="#i-mail"/></svg>anithbasil1@gmail.com</a>
@@ -529,9 +544,9 @@ dialog.lb .x{position:fixed;top:16px;right:16px;width:48px;height:48px;border-ra
     </g>
     <path class="trace" d="M20 60h50v40h30"/><path class="trace b" d="M220 120h-80"/><path class="trace c" d="M150 220v-70"/>
     <path class="trace b" d="M90 20v70"/><path class="trace c" d="M20 180h50v-40h30"/><path class="trace" d="M220 180h-50v-40h-30"/>
-    <rect x="90" y="90" width="60" height="60" rx="10" fill="#141417" stroke="#f0a646" stroke-width="2"/>
-    <text x="120" y="126" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="20" fill="#f3f1ec">AB</text>
-    <g fill="#f0a646"><circle cx="20" cy="60" r="4"/><circle cx="20" cy="120" r="4"/><circle cx="20" cy="180" r="4"/><circle cx="220" cy="60" r="4"/><circle cx="220" cy="120" r="4"/><circle cx="220" cy="180" r="4"/><circle cx="90" cy="20" r="4"/><circle cx="150" cy="20" r="4"/><circle cx="90" cy="220" r="4"/><circle cx="150" cy="220" r="4"/></g>
+    <rect x="90" y="90" width="60" height="60" rx="10" fill="#141417" stroke="#a78bfa" stroke-width="2"/>
+    <text x="120" y="126" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-style="italic" font-weight="600" font-size="24" fill="#f3f1ec">AB</text>
+    <g fill="#a78bfa"><circle cx="20" cy="60" r="4"/><circle cx="20" cy="120" r="4"/><circle cx="20" cy="180" r="4"/><circle cx="220" cy="60" r="4"/><circle cx="220" cy="120" r="4"/><circle cx="220" cy="180" r="4"/><circle cx="90" cy="20" r="4"/><circle cx="150" cy="20" r="4"/><circle cx="90" cy="220" r="4"/><circle cx="150" cy="220" r="4"/></g>
    </svg>
   </div>
  </div>
@@ -563,7 +578,7 @@ dialog.lb .x{position:fixed;top:16px;right:16px;width:48px;height:48px;border-ra
   var cover=card.querySelector('.cover img');
   card.querySelectorAll('.thumbs button').forEach(function(b){
    b.addEventListener('click',function(){
-    cover.src=b.dataset.src; cover.dataset.cap=b.dataset.cap; cover.alt=b.dataset.cap;
+    cover.src=b.dataset.src; cover.dataset.cap=b.dataset.cap; cover.alt=b.dataset.cap; cover.classList.toggle('fit',b.dataset.fit==='contain');
     card.querySelectorAll('.thumbs button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
    });
   });
@@ -594,7 +609,8 @@ dialog.lb .x{position:fixed;top:16px;right:16px;width:48px;height:48px;border-ra
   if(cur==='research')cur='projects'; if(cur==='skills'||cur==='contact')cur='about';
   links.forEach(function(a){a.classList.toggle('on',a===map[cur])});
  }
- window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+ var nav=document.querySelector('.nav');
+ window.addEventListener('scroll',function(){onScroll();nav.classList.toggle('sc',window.scrollY>30)},{passive:true});onScroll();
  // mobile: show "Home" label under the home icon
  var mq=window.matchMedia('(max-width:720px)');
  function lbl(){document.querySelectorAll('.nav a.home .lb').forEach(function(s){s.style.display=mq.matches?'inline':'none'})}
